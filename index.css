@@ -742,7 +742,7 @@ button {
     display: flex;
     align-items: center;
     padding: 100px 0;
-    background-image: url('imagens/sobre_nos/Fachada%20da%20Tornearia%20Universo%20com%20Frota.png');
+    background-image: url('imagens/sobre_nos/fachada-frota.webp');
     background-attachment: fixed;
     background-position: center left;
     background-repeat: no-repeat;
@@ -1701,7 +1701,7 @@ button {
     padding: 100px 0;
     background-image: 
         linear-gradient(135deg, rgba(10, 16, 50, 0.82) 0%, rgba(15, 24, 75, 0.78) 100%),
-        url('imagens/logo/Oficina%20Industrial%20em%20Azul%20Profundo.png');
+        url('imagens/logo/oficina-cta.webp');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -2726,7 +2726,6 @@ button {
     gap: 22px;
     width: max-content;
     animation: machinesScroll 150s linear infinite;
-    will-change: transform;
 }
 
 .machines-marquee-wrapper:hover .machines-marquee-track {
@@ -2903,20 +2902,36 @@ button {
         padding: 68px 0 64px;
     }
 
+    /* No celular: carrossel nativo horizontal leve (sem layer GPU gigante de 16.000px) */
+    .machines-marquee-wrapper {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding: 10px 0 18px;
+    }
+
+    .machines-marquee-wrapper::-webkit-scrollbar {
+        display: none;
+    }
+
     .machines-marquee-wrapper::before,
     .machines-marquee-wrapper::after {
-        width: 36px;
+        display: none;
+    }
+
+    .machines-marquee-track {
+        animation: none !important;
+        transform: none !important;
+        padding: 0 18px;
+        gap: 14px;
     }
 
     .machine-slide {
         flex: 0 0 240px;
         height: 240px;
         border-radius: 12px;
-    }
-
-    .machines-marquee-track {
-        gap: 14px;
-        animation-duration: 125s;
     }
 }
 

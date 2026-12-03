@@ -14,7 +14,8 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
-    <link rel="stylesheet" href="index.css?v=5.2">
+    <link rel="preload" as="image" href="imagens/hero/hero_bg.webp" fetchpriority="high">
+    <link rel="stylesheet" href="index.css?v=5.3">
 
     <!-- ========================================================================= -->
     <!-- FERRAMENTAS DE ANÁLISE E MÉTRICAS (Clarity & Google Analytics)            -->
@@ -73,8 +74,8 @@
         </div>
     </header>
 
-    <!-- 2. Seção Hero (Banner Principal com Imagem Real Sem Filtros) -->
-    <section class="hero-section" id="hero" style="background-image: url('imagens/hero/hero_bg.png');">
+    <!-- 2. Seção Hero (Banner Principal Otimizado em WebP) -->
+    <section class="hero-section" id="hero" style="background-image: url('imagens/hero/hero_bg.webp');">
         <div class="container hero-container">
             <div class="hero-content">
                 <h1 class="hero-title">
@@ -153,8 +154,8 @@
                 <!-- Card 1: Usinagem & Tornearia -->
                 <div class="service-card">
                     <div class="service-card-image service-slider">
-                        <img src="imagens/servi%C3%A7os/Torneamento%20de%20precis%C3%A3o%20em%20torno%20industrial.png" alt="Torneamento de precisão em torno industrial" class="service-slide active">
-                        <img src="imagens/servi%C3%A7os/Torno%20industrial%20em%20a%C3%A7%C3%A3o%20com%20fluido%20de%20corte.png" alt="Torno industrial em ação com fluido de corte" class="service-slide">
+                        <img src="imagens/servi%C3%A7os/servico-torno-01.webp" alt="Torneamento de precisão em torno industrial" class="service-slide active" loading="lazy" decoding="async">
+                        <img src="imagens/servi%C3%A7os/servico-torno-02.webp" alt="Torno industrial em ação com fluido de corte" class="service-slide" loading="lazy" decoding="async">
                     </div>
                     <div class="service-card-content">
                         <h3 class="service-card-title">Usinagem & Tornearia CNC</h3>
@@ -165,9 +166,9 @@
                 <!-- Card 2: Fresagem & Engrenagens -->
                 <div class="service-card">
                     <div class="service-card-image service-slider">
-                        <img src="imagens/servi%C3%A7os/Engrenagem%20sob%20chuva%20de%20%C3%B3leo.png" alt="Engrenagem sob chuva de óleo" class="service-slide active">
-                        <img src="imagens/servi%C3%A7os/Engrenagem%20Industrial%20em%20M%C3%A1quina%20Verde%20Desgastada.png" alt="Engrenagem Industrial em Máquina Verde Desgastada" class="service-slide">
-                        <img src="imagens/servi%C3%A7os/Maquina%C3%A7%C3%A3o%20de%20engrenagem%20com%20%C3%B3leo%20industrial.png" alt="Maquinação de engrenagem com óleo industrial" class="service-slide">
+                        <img src="imagens/servi%C3%A7os/servico-engrenagem-01.webp" alt="Engrenagem sob chuva de óleo" class="service-slide active" loading="lazy" decoding="async">
+                        <img src="imagens/servi%C3%A7os/servico-engrenagem-02.webp" alt="Engrenagem Industrial em Máquina Verde Desgastada" class="service-slide" loading="lazy" decoding="async">
+                        <img src="imagens/servi%C3%A7os/servico-engrenagem-03.webp" alt="Maquinação de engrenagem com óleo industrial" class="service-slide" loading="lazy" decoding="async">
                     </div>
                     <div class="service-card-content">
                         <h3 class="service-card-title">Fresagem & Engrenagens</h3>
@@ -178,9 +179,9 @@
                 <!-- Card 3: Soldas Especiais & Caldeiraria -->
                 <div class="service-card">
                     <div class="service-card-image service-slider">
-                        <img src="imagens/servi%C3%A7os/servico_soldagem.png" alt="Soldas Especiais e Caldeiraria" class="service-slide active">
-                        <img src="imagens/servi%C3%A7os/Jato%20abrasivo%20em%20rotor%20industrial%20aferrujado.png" alt="Jato abrasivo em rotor industrial enferrujado" class="service-slide">
-                        <img src="imagens/servi%C3%A7os/Repara%C3%A7%C3%A3o%20de%20Maquinaria%20Industrial%20com%20Fa%C3%ADscas.png" alt="Reparação de Maquinaria Industrial com Faíscas" class="service-slide">
+                        <img src="imagens/servi%C3%A7os/servico-solda-01.webp" alt="Soldas Especiais e Caldeiraria" class="service-slide active" loading="lazy" decoding="async">
+                        <img src="imagens/servi%C3%A7os/servico-solda-02.webp" alt="Jato abrasivo em rotor industrial enferrujado" class="service-slide" loading="lazy" decoding="async">
+                        <img src="imagens/servi%C3%A7os/servico-solda-03.webp" alt="Reparação de Maquinaria Industrial com Faíscas" class="service-slide" loading="lazy" decoding="async">
                     </div>
                     <div class="service-card-content">
                         <h3 class="service-card-title">Soldas Especiais & Caldeiraria</h3>
@@ -191,8 +192,8 @@
                 <!-- Card 4: Recuperação de Cilindros Hidráulicos -->
                 <div class="service-card">
                     <div class="service-card-image service-slider">
-                        <img src="imagens/servi%C3%A7os/Cilindros%20Hidr%C3%A1ulicos%20no%20Armaz%C3%A9m.png" alt="Cilindros Hidráulicos no Armazém" class="service-slide active">
-                        <img src="imagens/servi%C3%A7os/Cilindro%20hidr%C3%A1ulico%20numa%20oficina%20industrial.png" alt="Cilindro hidráulico numa oficina industrial" class="service-slide">
+                        <img src="imagens/servi%C3%A7os/servico-cilindro-02.webp" alt="Cilindros Hidráulicos no Armazém" class="service-slide active" loading="lazy" decoding="async">
+                        <img src="imagens/servi%C3%A7os/servico-cilindro-01.webp" alt="Cilindro hidráulico numa oficina industrial" class="service-slide" loading="lazy" decoding="async">
                     </div>
                     <div class="service-card-content">
                         <h3 class="service-card-title">Cilindros Hidráulicos</h3>
@@ -308,14 +309,14 @@
                 <!-- Coluna Visual: As 3 Fotos Exclusivas da Frota (1 Principal + 2 Secundárias Interativas sem Repetição) -->
                 <div class="fleet-visual">
                     <div class="fleet-main-wrapper">
-                        <img id="fleetMainImage" src="imagens/sobre_nos/Fachada%20da%20Tornearia%20Universo%20com%20Frota.png" alt="Fachada da Tornearia Universo e Frota Própria">
+                        <img id="fleetMainImage" src="imagens/sobre_nos/fachada-frota.webp" alt="Fachada da Tornearia Universo e Frota Própria" loading="lazy" decoding="async">
                     </div>
                     <div class="fleet-thumbs-grid">
                         <div class="fleet-thumb-card" onclick="selectFleetImage(1)" title="Clique para visualizar">
-                            <img id="fleetThumb1" src="imagens/logo/Cami%C3%B5es%20Universo%20Sob%20C%C3%A9u%20Dram%C3%A1tico.png" alt="Caminhões Munck e Pesados da Universo">
+                            <img id="fleetThumb1" src="imagens/logo/caminhoes-munck.webp" alt="Caminhões Munck e Pesados da Universo" loading="lazy" decoding="async">
                         </div>
                         <div class="fleet-thumb-card" onclick="selectFleetImage(2)" title="Clique para visualizar">
-                            <img id="fleetThumb2" src="imagens/logo/Cami%C3%B5es%20de%20Trabalho%20Universo%20Conjunto.png" alt="Caminhonetes Utilitárias de Coleta e Entrega">
+                            <img id="fleetThumb2" src="imagens/logo/caminhoes-conjunto.webp" alt="Caminhonetes Utilitárias de Coleta e Entrega" loading="lazy" decoding="async">
                         </div>
                     </div>
                 </div>
@@ -685,8 +686,9 @@
 
 
 
-        // Carrossel Contínuo de Máquinas + Lightbox
+        // Carrossel Contínuo de Máquinas (Leve com Thumbs 420px + Scroller Nativo no Celular + Lightbox HD 800px)
         function initMachinesCarousel() {
+            const wrapper = document.getElementById('machinesMarquee');
             const track = document.getElementById('machinesTrack');
             const lb = document.getElementById('machineLightbox');
             const lbImg = document.getElementById('machineLbImg');
@@ -695,33 +697,122 @@
             const lbPrev = document.getElementById('machineLbPrev');
             const lbNext = document.getElementById('machineLbNext');
 
-            if (!track) return;
+            if (!track || !wrapper) return;
 
             const total = 33;
-            const photos = Array.from({ length: total }, (_, i) => {
+            const thumbPhotos = Array.from({ length: total }, (_, i) => {
+                const n = String(i + 1).padStart(2, '0');
+                return `imagens/maquinas/thumbs/maquina-${n}.webp`;
+            });
+            const fullPhotos = Array.from({ length: total }, (_, i) => {
                 const n = String(i + 1).padStart(2, '0');
                 return `imagens/maquinas/maquina-${n}.webp`;
             });
 
-            // Duplica a sequência para loop infinito contínuo sem salto
-            const renderList = [...photos, ...photos];
-            track.innerHTML = renderList.map((src, idx) => {
-                const realIndex = idx % total;
-                return `
-                    <div class="machine-slide" data-machine-idx="${realIndex}" title="Clique para ampliar">
-                        <img src="${src}" alt="Equipamento industrial Tornearia Fresadora Universo ${realIndex + 1}" loading="lazy" decoding="async">
-                        <span class="machine-slide-zoom" aria-hidden="true">
-                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
-                        </span>
-                    </div>
-                `;
-            }).join('');
+            let renderedMode = null;
+            let loadedImages = false;
 
+            function buildSlides(mode) {
+                renderedMode = mode;
+                // No mobile: 33 slides únicos (evita estourar limite de textura GPU mobile).
+                // No desktop: 33 x 2 para loop contínuo infinito em CSS.
+                const list = mode === 'mobile' ? thumbPhotos : [...thumbPhotos, ...thumbPhotos];
+                track.innerHTML = list.map((src, idx) => {
+                    const realIndex = idx % total;
+                    const eagerAttr = loadedImages ? `src="${src}"` : `data-src="${src}"`;
+                    return `
+                        <div class="machine-slide" data-machine-idx="${realIndex}" title="Clique para ampliar">
+                            <img ${eagerAttr} alt="Equipamento industrial Tornearia Fresadora Universo ${realIndex + 1}" decoding="async">
+                            <span class="machine-slide-zoom" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                            </span>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function hydrateMachineImages() {
+                if (loadedImages) return;
+                loadedImages = true;
+                const imgs = track.querySelectorAll('img[data-src]');
+                imgs.forEach((img, i) => {
+                    if (i < 6) img.setAttribute('fetchpriority', 'high');
+                    img.src = img.dataset.src;
+                    img.removeAttribute('data-src');
+                });
+            }
+
+            const getMode = () => (window.innerWidth <= 767 ? 'mobile' : 'desktop');
+            buildSlides(getMode());
+
+            // Carrega todas as miniaturas leves assim que a seção chega a 700px da tela (sem loading="lazy" travado)
+            if ('IntersectionObserver' in window) {
+                const loadObs = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        hydrateMachineImages();
+                        loadObs.disconnect();
+                    }
+                }, { rootMargin: '700px 0px' });
+                loadObs.observe(wrapper);
+            } else {
+                hydrateMachineImages();
+            }
+
+            window.addEventListener('resize', () => {
+                const nextMode = getMode();
+                if (nextMode !== renderedMode) {
+                    buildSlides(nextMode);
+                    if (loadedImages) {
+                        loadedImages = false;
+                        hydrateMachineImages();
+                    }
+                }
+            });
+
+            // Auto-scroll suave nativo no mobile (pausa ao tocar/arrastar com o dedo e retoma depois)
+            let userTouchingMobile = false;
+            let resumeTimer = null;
+            let isInView = false;
+
+            if ('IntersectionObserver' in window) {
+                const visObs = new IntersectionObserver((entries) => {
+                    isInView = entries[0].isIntersecting;
+                }, { threshold: 0.05 });
+                visObs.observe(wrapper);
+            } else {
+                isInView = true;
+            }
+
+            function pauseMobileAutoScroll() {
+                userTouchingMobile = true;
+                if (resumeTimer) clearTimeout(resumeTimer);
+                resumeTimer = setTimeout(() => { userTouchingMobile = false; }, 3500);
+            }
+
+            wrapper.addEventListener('touchstart', pauseMobileAutoScroll, { passive: true });
+            wrapper.addEventListener('touchmove', pauseMobileAutoScroll, { passive: true });
+
+            let lastTs = performance.now();
+            function tickMobileAutoScroll(ts) {
+                requestAnimationFrame(tickMobileAutoScroll);
+                const dt = Math.min((ts - lastTs) / 1000, 0.05);
+                lastTs = ts;
+                if (renderedMode !== 'mobile' || !isInView || userTouchingMobile) return;
+                const maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
+                if (maxScroll <= 0) return;
+                wrapper.scrollLeft += 34 * dt; // velocidade suave e confortável
+                if (wrapper.scrollLeft >= maxScroll - 2) {
+                    wrapper.scrollLeft = 0;
+                }
+            }
+            requestAnimationFrame(tickMobileAutoScroll);
+
+            // Lightbox HD (carrega 800x800 sob demanda ao clicar)
             let currentIdx = -1;
 
             function showPhoto(idx) {
                 currentIdx = (idx + total) % total;
-                lbImg.src = photos[currentIdx];
+                lbImg.src = fullPhotos[currentIdx];
                 lbCounter.textContent = `${currentIdx + 1} / ${total}`;
             }
 
@@ -983,9 +1074,9 @@
 
         // Galeria da Frota (3 Fotos Exclusivas: 1 Principal + 2 Secundárias Interativas sem Repetição)
         const fleetPhotos = [
-            { src: 'imagens/sobre_nos/Fachada%20da%20Tornearia%20Universo%20com%20Frota.png', alt: 'Fachada da Tornearia Universo e Frota Própria' },
-            { src: 'imagens/logo/Cami%C3%B5es%20Universo%20Sob%20C%C3%A9u%20Dram%C3%A1tico.png', alt: 'Caminhões Munck e Pesados da Universo' },
-            { src: 'imagens/logo/Cami%C3%B5es%20de%20Trabalho%20Universo%20Conjunto.png', alt: 'Caminhonetes Utilitárias de Coleta e Entrega' }
+            { src: 'imagens/sobre_nos/fachada-frota.webp', alt: 'Fachada da Tornearia Universo e Frota Própria' },
+            { src: 'imagens/logo/caminhoes-munck.webp', alt: 'Caminhões Munck e Pesados da Universo' },
+            { src: 'imagens/logo/caminhoes-conjunto.webp', alt: 'Caminhonetes Utilitárias de Coleta e Entrega' }
         ];
 
         let activeFleetIndex = 0;
@@ -1037,6 +1128,6 @@
     </script>
     <!-- Three.js (UMD compatível com file:// e HTTPS) + Peça 3D Flutuante -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
-    <script src="peca-3d.js?v=1.1" defer></script>
+    <script src="peca-3d.js?v=2.0" defer></script>
 </body>
 </html>
