@@ -213,16 +213,17 @@ button {
 }
 
 .logo img {
-    height: 101px; /* Aumentado em 15% (de 88px para 101px) */
-    width: 156px;  /* Aumentado em 15% (de 136px para 156px) */
+    height: 92px;
+    width: auto;
     object-fit: contain;
     display: block;
-    background-color: #ffffff;
-    border-radius: 80px / 55px; /* Ajuste proporcional da elipse */
-    padding: 4px 10px; /* Padding reduzido para a logo ocupar mais o espaço interno */
-    border: 4px solid var(--accent); /* Integra na cor amarela do menu */
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
-    transform: translateX(-10px); /* Mantém integrado na curva inicial esquerda */
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.25));
+    transform: translateX(-8px);
     z-index: 1002;
 }
 
@@ -600,8 +601,8 @@ button {
 
 .catalog-container {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 60px;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 52px;
     align-items: center;
     width: 100%;
     max-width: var(--max-width);
@@ -610,8 +611,12 @@ button {
 }
 
 .catalog-content h2 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
     color: #ffffff;
-    font-size: 2.6rem;
+    font-size: 2.5rem;
     line-height: 1.15;
     margin-bottom: 20px;
     border-left: 5px solid var(--accent); /* Detalhe amarelo: linha vertical decorativa de destaque */
@@ -653,43 +658,80 @@ button {
 
 .catalog-visual {
     position: relative;
-    height: 100%;
+    width: 100%;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
 }
 
-/* Detalhe amarelo: moldura decorativa posicionada por trás do contêiner da imagem */
-.catalog-visual::before {
-    content: '';
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    width: 100%;
-    height: 100%;
-    border: 4px solid var(--accent); /* Detalhe moldura amarela */
-    border-radius: var(--border-radius-lg);
-    z-index: 1;
-    pointer-events: none;
-    box-shadow: 0 0 25px rgba(255, 204, 0, 0.25);
-}
-
-.catalog-visual-wrapper {
+/* Palco 3D Flutuante Transparente (Integrado Direto na Página) */
+.floating-part-stage {
     position: relative;
-    border-radius: var(--border-radius-lg);
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
-    z-index: 2; /* Fica acima da moldura decorativa amarela */
     width: 100%;
-    height: 480px; /* Altura ideal fixada */
+    height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
 }
 
-.catalog-visual-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover; /* Preenche o bloco com a nova imagem */
+.floating-part-stage.is-dragging {
+    cursor: grabbing;
+}
+
+.floating-part-stage canvas {
+    width: 100% !important;
+    height: 100% !important;
     display: block;
+    outline: none;
+}
+
+.floating-part-hint {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.74rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    transition: opacity 0.3s ease;
+}
+
+.floating-part-hint svg {
+    width: 14px;
+    height: 14px;
+    color: var(--accent);
+}
+
+.floating-part-stage.is-dragging .floating-part-hint {
+    opacity: 0;
+}
+
+@media (max-width: 900px) {
+    .floating-part-stage {
+        height: 400px;
+    }
+}
+
+@media (max-width: 520px) {
+    .floating-part-stage {
+        height: 340px;
+    }
 }
 
 /* ==========================================================================
@@ -800,6 +842,10 @@ button {
 
 .about-cta .btn {
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.stats-mobile-dots {
+    display: none;
 }
 
 @media (max-width: 991px) {
@@ -1213,6 +1259,10 @@ button {
     margin: 0;
 }
 
+.stats-mobile-dots {
+    display: none;
+}
+
 @media (max-width: 991px) {
     .tech-summary-banner {
         grid-template-columns: 1fr;
@@ -1302,13 +1352,14 @@ button {
 }
 
 .fleet-title {
-    font-size: 2.35rem;
+    font-size: 2.4rem;
     font-family: var(--font-heading);
-    font-weight: 900;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
     color: #ffffff;
-    line-height: 1.25;
+    line-height: 1.18;
     margin-bottom: 18px;
-    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 .fleet-title span {
@@ -1317,9 +1368,10 @@ button {
 
 .fleet-subtitle {
     font-size: 1.05rem;
-    color: #e2e8f0;
+    color: #cbd5e1;
     line-height: 1.65;
     margin: 0 auto;
+    max-width: 740px;
 }
 
 .fleet-grid {
@@ -1338,11 +1390,11 @@ button {
 
 .fleet-main-wrapper {
     position: relative;
-    border-radius: 16px;
+    border-radius: 10px;
     overflow: hidden;
     background: #090e29;
-    border: 2px solid rgba(80, 110, 230, 0.4);
-    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     aspect-ratio: 16 / 10;
     width: 100%;
 }
@@ -1367,11 +1419,11 @@ button {
 
 .fleet-thumb-card {
     position: relative;
-    border-radius: 12px;
+    border-radius: 8px;
     overflow: hidden;
     background: #090e29;
-    border: 2px solid rgba(80, 110, 230, 0.3);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
     aspect-ratio: 16 / 9;
     cursor: pointer;
     transition: all 0.25s ease;
@@ -1380,7 +1432,7 @@ button {
 .fleet-thumb-card:hover {
     border-color: var(--accent);
     transform: translateY(-2px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4), 0 0 12px rgba(255, 204, 0, 0.25);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
 }
 
 .fleet-thumb-card img {
@@ -1404,29 +1456,30 @@ button {
 }
 
 .fleet-feature-card {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 14px;
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
     padding: 22px 24px;
     display: flex;
     gap: 18px;
     transition: all 0.25s ease;
-    backdrop-filter: blur(8px);
 }
 
 .fleet-feature-card:hover {
-    background: rgba(255, 255, 255, 0.12);
-    border-color: var(--accent);
-    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.22);
+    border-left-color: var(--accent);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
     transform: translateY(-2px);
 }
 
 .fleet-feature-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 12px;
-    background: rgba(255, 204, 0, 0.15);
-    border: 1.5px solid rgba(255, 204, 0, 0.35);
+    width: 46px;
+    height: 46px;
+    border-radius: 8px;
+    background: rgba(255, 204, 0, 0.12);
+    border: 1px solid rgba(255, 204, 0, 0.3);
     color: var(--accent);
     display: flex;
     align-items: center;
@@ -1444,15 +1497,16 @@ button {
 .fleet-feature-card:hover .fleet-feature-icon {
     background: var(--accent);
     color: #0f1642;
-    transform: scale(1.08);
 }
 
 .fleet-feature-info h3 {
-    font-size: 1.08rem;
+    font-size: 1rem;
     font-family: var(--font-heading);
     font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
     color: #ffffff;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     line-height: 1.3;
 }
 
@@ -1470,18 +1524,23 @@ button {
 }
 
 .fleet-whatsapp-btn {
-    padding: 16px 36px;
-    font-size: 1.02rem;
+    padding: 15px 34px;
+    font-size: 0.95rem;
     font-weight: 800;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35), 0 0 20px rgba(255, 204, 0, 0.3);
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
 }
 
 .fleet-whatsapp-btn:hover {
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.45), 0 0 30px rgba(255, 204, 0, 0.5);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36);
     transform: translateY(-2px);
 }
 
 /* Responsividade da Frota */
+.stats-mobile-dots {
+    display: none;
+}
+
 @media (max-width: 991px) {
     .fleet-section {
         padding: 70px 0 60px;
@@ -1555,7 +1614,11 @@ button {
 }
 
 .map-title {
-    font-size: 2.6rem;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.5px;
+    font-size: 2.4rem;
     line-height: 1.15;
     margin-bottom: 20px;
     border-left: 5px solid var(--accent); /* Detalhe amarelo vertical */
@@ -1600,8 +1663,10 @@ button {
 
 .map-detail-content h3 {
     font-family: var(--font-heading);
-    font-size: 1.15rem;
-    font-weight: 700;
+    font-size: 0.98rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
     margin-bottom: 6px;
 }
 
@@ -1793,9 +1858,9 @@ button {
     border-top: 1px solid rgba(15, 18, 37, 0.04);
 }
 
-/* 11. Footer (Fundo Azul #222c84, Compacto, Elegante e Proporcional) */
+/* 11. Footer (Fundo Azul Escuro Profundo, alinhado ao topo do Catálogo) */
 .footer {
-    background-color: #222c84; /* Fundo azul institucional */
+    background: linear-gradient(180deg, #0d1330 0%, #141c45 100%);
     border-top: 3px solid var(--accent); /* Detalhe amarelo na borda superior */
     padding: 44px 0 0; /* Rodapé mais compacto e proporcional */
     color: var(--text-light); /* Letras claras */
@@ -1840,21 +1905,22 @@ button {
 }
 
 .logo-footer img {
-    height: 70px;
+    height: 78px;
     width: auto;
     object-fit: contain;
     display: block;
-    background-color: #ffffff;
-    border-radius: 50px / 36px;
-    padding: 5px 12px;
-    border: 2.5px solid var(--accent);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    box-shadow: none;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.35));
     transition: var(--transition);
 }
 
 .logo-footer:hover img {
     transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(255, 204, 0, 0.35);
+    filter: drop-shadow(0 6px 16px rgba(255, 204, 0, 0.25));
 }
 
 .footer-socials {
@@ -1996,7 +2062,7 @@ button {
     gap: 14px;
 }
 
-/* Créditos OrionX no Rodapé (Texto corrido natural com logo sublinhada clicável) */
+/* Créditos OrionX no Rodapé (Logo limpa e clicável sem sublinhado) */
 .developer-credit {
     display: inline-flex;
     align-items: center;
@@ -2011,8 +2077,7 @@ button {
     background: transparent;
     border: none;
     border-radius: 0;
-    padding: 0 0 2px 0;
-    border-bottom: 2px solid #ff5500;
+    padding: 0;
     text-decoration: none;
     box-shadow: none;
     transition: var(--transition);
@@ -2021,7 +2086,6 @@ button {
 
 .orionx-badge:hover {
     background: transparent;
-    border-color: #ff7733;
     box-shadow: none;
     opacity: 0.85;
     transform: translateY(-1px);
@@ -2043,6 +2107,10 @@ button {
 }
 
 /* 12. Responsiveness */
+.stats-mobile-dots {
+    display: none;
+}
+
 @media (max-width: 991px) {
     .menu-toggle {
         display: block;
@@ -2372,7 +2440,7 @@ button {
 
 .unified-location-reviews .map-title {
     color: #0f172a;
-    font-weight: 900;
+    font-weight: 800;
 }
 
 .unified-location-reviews .map-desc {
@@ -2551,6 +2619,10 @@ button {
     transform: translateY(-2px);
 }
 
+.stats-mobile-dots {
+    display: none;
+}
+
 @media (max-width: 991px) {
     .unified-location-reviews {
         padding: 70px 0 65px;
@@ -2586,5 +2658,778 @@ button {
         justify-content: center;
     }
 }
+
+/* ==========================================================================
+   SEÇÃO PARQUE FABRIL / CARROSSEL CONTÍNUO DE MÁQUINAS
+   ========================================================================== */
+.machines-section {
+    padding: 90px 0 85px;
+    background-color: #f8fafc;
+    color: var(--text-dark);
+    overflow: hidden;
+    position: relative;
+}
+
+.machines-section .section-header {
+    margin-bottom: 46px;
+}
+
+.machines-section .section-title {
+    color: var(--text-dark);
+}
+
+.machines-section .section-title span {
+    color: var(--primary);
+}
+
+.machines-section .section-subtitle {
+    color: var(--text-dark-muted);
+    max-width: 720px;
+}
+
+.machines-marquee-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0 22px;
+}
+
+.machines-marquee-wrapper::before,
+.machines-marquee-wrapper::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 90px;
+    z-index: 4;
+    pointer-events: none;
+}
+
+.machines-marquee-wrapper::before {
+    left: 0;
+    background: linear-gradient(90deg, #f8fafc 0%, rgba(248, 250, 252, 0) 100%);
+}
+
+.machines-marquee-wrapper::after {
+    right: 0;
+    background: linear-gradient(270deg, #f8fafc 0%, rgba(248, 250, 252, 0) 100%);
+}
+
+.wa-icon {
+    flex-shrink: 0;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.machines-marquee-track {
+    display: flex;
+    gap: 22px;
+    width: max-content;
+    animation: machinesScroll 150s linear infinite;
+    will-change: transform;
+}
+
+.machines-marquee-wrapper:hover .machines-marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes machinesScroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.machine-slide {
+    flex: 0 0 360px;
+    height: 360px;
+    border-radius: 14px;
+    overflow: hidden;
+    position: relative;
+    background: #0f1225;
+    border: 1px solid rgba(15, 18, 37, 0.08);
+    box-shadow: 0 10px 26px rgba(15, 18, 37, 0.08);
+    cursor: zoom-in;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.35s ease;
+}
+
+.machine-slide:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 36px rgba(15, 18, 37, 0.16);
+}
+
+.machine-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.machine-slide:hover img {
+    transform: scale(1.05);
+}
+
+.machine-slide-zoom {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(15, 18, 37, 0.78);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(0.9);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+.machine-slide:hover .machine-slide-zoom {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.machines-cta-bar {
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* Lightbox para ampliar foto das máquinas */
+.machine-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 2500;
+    background: rgba(8, 10, 22, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.machine-lightbox.open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.machine-lightbox-inner {
+    position: relative;
+    max-width: 880px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.machine-lightbox-inner img {
+    max-width: 100%;
+    max-height: 85vh;
+    border-radius: 14px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    display: block;
+}
+
+.machine-lb-btn {
+    position: absolute;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(15, 18, 37, 0.82);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+}
+
+.machine-lb-btn:hover {
+    background: #ffffff;
+    color: var(--text-dark);
+}
+
+.machine-lb-close {
+    top: -16px;
+    right: -16px;
+}
+
+.machine-lb-prev {
+    left: -58px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.machine-lb-next {
+    right: -58px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.machine-lb-counter {
+    position: absolute;
+    bottom: -38px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .machine-lb-prev { left: 10px; }
+    .machine-lb-next { right: 10px; }
+    .machine-lb-close { top: 10px; right: 10px; }
+}
+
+@media (max-width: 767px) {
+    .machines-section {
+        padding: 68px 0 64px;
+    }
+
+    .machines-marquee-wrapper::before,
+    .machines-marquee-wrapper::after {
+        width: 36px;
+    }
+
+    .machine-slide {
+        flex: 0 0 240px;
+        height: 240px;
+        border-radius: 12px;
+    }
+
+    .machines-marquee-track {
+        gap: 14px;
+        animation-duration: 125s;
+    }
+}
+
+/* ==========================================================================
+   SISTEMA RESPONSIVO MOBILE COMPLETO (TABLET & CELULAR — 100% OTIMIZADO)
+   ========================================================================== */
+html {
+    overflow-x: hidden;
+}
+
+.stats-mobile-dots {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    /* Mobile sem faixa amarela: apenas o botão flutuante dos 3 risquinhos no canto superior direito */
+    .navbar {
+        top: 14px;
+        width: calc(100% - 28px);
+        background: transparent !important;
+        border: none !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        pointer-events: none;
+    }
+
+    .nav-container {
+        height: auto;
+        padding: 0;
+        justify-content: flex-end;
+    }
+
+    .navbar .logo {
+        display: none;
+    }
+
+    .menu-toggle {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        background: var(--accent);
+        color: var(--text-dark);
+        box-shadow: 0 8px 22px rgba(8, 12, 32, 0.32);
+        transition: var(--transition);
+    }
+
+    .menu-toggle:active {
+        transform: scale(0.95);
+    }
+
+    .nav-menu {
+        pointer-events: none;
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        left: 0;
+        width: 100%;
+        background-color: #ffffff;
+        border: 1px solid rgba(15, 18, 37, 0.1);
+        border-radius: 16px;
+        box-shadow: 0 22px 50px rgba(8, 12, 32, 0.35);
+        flex-direction: column;
+        padding: 0 20px;
+        gap: 0;
+        align-items: stretch;
+        max-height: 0;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+        transition: max-height 0.35s ease, opacity 0.25s ease, visibility 0.25s ease, padding 0.3s ease;
+    }
+
+    .nav-menu.active {
+        pointer-events: auto;
+        max-height: 520px;
+        padding: 14px 20px 20px;
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-link {
+        padding: 13px 4px;
+        font-size: 0.92rem;
+        border-bottom: 1px solid rgba(15, 18, 37, 0.06);
+        display: block;
+    }
+
+    .nav-link.active::after {
+        display: none;
+    }
+
+    .nav-btn {
+        margin-left: 0;
+        margin-top: 14px;
+        padding: 13px 20px;
+        width: 100%;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 0.9rem;
+    }
+
+    /* Seção Catálogo + Peça 3D em 1 coluna */
+    .catalog-section {
+        min-height: auto;
+        padding: 72px 0;
+    }
+
+    .catalog-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .floating-part-stage {
+        height: 360px;
+        touch-action: pan-y; /* Permite rolar a página verticalmente sem travar no 3D */
+    }
+
+    /* Seção Localização & Mapa em 1 coluna (corrige layout quebrado no mobile) */
+    .map-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .map-container {
+        height: 360px;
+    }
+}
+
+@media (max-width: 767px) {
+    .container {
+        padding: 0 18px;
+    }
+
+    .section-title {
+        font-size: clamp(1.5rem, 6.2vw, 2rem);
+        margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+
+    /* Hero Mobile Enquadrado Exatamente em 100% da Tela */
+    .hero-section {
+        height: 100svh;
+        min-height: 100svh;
+        min-height: 100dvh;
+        height: auto;
+        padding: 72px 0 64px;
+        display: flex;
+        align-items: center;
+        background-position: center center;
+        border-bottom: none;
+    }
+
+    .hero-section::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(10, 15, 40, 0.52) 0%, rgba(10, 15, 40, 0.72) 100%);
+        z-index: 1;
+        pointer-events: none;
+    }
+
+    .hero-content {
+        transform: none;
+        width: 100%;
+    }
+
+    .hero-title {
+        font-size: clamp(1.85rem, 7.6vw, 2.4rem);
+        line-height: 1.14;
+        margin-bottom: 18px;
+        letter-spacing: -0.5px;
+    }
+
+    .hero-subtitle {
+        font-size: 0.98rem;
+        line-height: 1.62;
+        margin-bottom: 28px;
+    }
+
+    .hero-ctas {
+        flex-direction: column;
+        gap: 12px;
+        width: 100%;
+    }
+
+    .hero-ctas .btn {
+        width: 100%;
+        padding: 15px 20px;
+        font-size: 0.92rem;
+    }
+
+    /* Ondas mais sutis no mobile para não invadir a primeira tela */
+    .wave-separator {
+        height: 30px;
+    }
+
+    .wave-top {
+        top: -29px;
+    }
+
+    .wave-bottom {
+        bottom: -29px;
+    }
+
+    /* Estatísticas Mobile: Faixa Única Compacta e Interativa (Swipe Horizontal) */
+    .stats-section {
+        padding: 22px 0 26px;
+    }
+
+    .stats-section .container {
+        padding: 0;
+    }
+
+    .stats-container {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        gap: 10px;
+        padding: 4px 18px 8px;
+    }
+
+    .stats-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .stat-card {
+        flex: 0 0 42%;
+        min-width: 142px;
+        scroll-snap-align: start;
+        border: 1px solid rgba(255, 255, 255, 0.14) !important;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        padding: 14px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .stat-card:last-child {
+        grid-column: auto;
+        padding-bottom: 14px;
+    }
+
+    .stat-number {
+        font-size: 1.65rem;
+        line-height: 1.1;
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        font-size: 0.72rem;
+        line-height: 1.25;
+        letter-spacing: 0.3px;
+    }
+
+    .stats-mobile-dots {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 8px;
+    }
+
+    .stats-mobile-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.28);
+        transition: all 0.25s ease;
+    }
+
+    .stats-mobile-dot.active {
+        width: 18px;
+        background: var(--accent);
+    }
+
+    /* Serviços */
+    .services-section {
+        padding: 64px 0;
+    }
+
+    .service-card-image {
+        height: 220px;
+    }
+
+    .service-card-content {
+        padding: 20px 18px;
+    }
+
+    /* Sobre Nós (iOS-safe, sem parallax quebrado) */
+    .about-section {
+        background-attachment: scroll !important;
+        background-position: center;
+        padding: 64px 0;
+        min-height: auto;
+    }
+
+    .about-framed-box {
+        padding: 26px 20px;
+        border-radius: 14px;
+    }
+
+    .about-title {
+        font-size: 1.55rem;
+        margin-bottom: 14px;
+    }
+
+    .about-text {
+        font-size: 0.95rem;
+        line-height: 1.65;
+    }
+
+    .about-cta {
+        margin-top: 22px;
+    }
+
+    .about-cta .btn {
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    /* Seção Catálogo + Peça 3D */
+    .catalog-section {
+        padding: 58px 0;
+    }
+
+    .catalog-content h2 {
+        font-size: clamp(1.5rem, 6.2vw, 2rem);
+        padding-left: 14px;
+        border-left-width: 4px;
+        margin-bottom: 16px;
+    }
+
+    .catalog-content p {
+        font-size: 0.95rem;
+        line-height: 1.65;
+        margin-bottom: 24px;
+    }
+
+    .catalog-content .btn-primary {
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    .floating-part-stage {
+        height: 310px;
+    }
+
+    /* Carrossel de Máquinas */
+    .machines-section {
+        padding: 60px 0 56px;
+    }
+
+    .machines-section .section-header {
+        margin-bottom: 30px;
+    }
+
+    .machines-cta-bar .btn {
+        width: 100%;
+        max-width: 340px;
+        padding: 14px 20px;
+    }
+
+    /* Frota & Munck */
+    .fleet-header {
+        margin-bottom: 32px;
+    }
+
+    .fleet-title {
+        font-size: clamp(1.5rem, 6.2vw, 1.9rem);
+    }
+
+    .fleet-subtitle {
+        font-size: 0.95rem;
+    }
+
+    .fleet-thumbs-grid {
+        gap: 10px;
+    }
+
+    .fleet-whatsapp-btn {
+        width: 100%;
+        max-width: 100%;
+        padding: 14px 20px;
+    }
+
+    /* Localização & Avaliações Google */
+    .unified-location-reviews {
+        padding: 60px 0 56px;
+    }
+
+    .map-title {
+        font-size: clamp(1.5rem, 6.2vw, 1.95rem);
+        padding-left: 14px;
+        border-left-width: 4px;
+        margin-bottom: 16px;
+    }
+
+    .map-desc {
+        font-size: 0.95rem;
+        margin-bottom: 24px;
+    }
+
+    .map-details {
+        gap: 18px;
+        margin-bottom: 24px;
+    }
+
+    .map-info .btn {
+        width: 100%;
+        padding: 14px 20px;
+    }
+
+    .map-container {
+        height: 300px;
+        border-width: 3px;
+    }
+
+    /* FAQ */
+    .faq-section {
+        padding: 60px 0;
+    }
+
+    .faq-question {
+        padding: 16px 18px;
+        font-size: 0.95rem;
+        gap: 12px;
+    }
+
+    .faq-answer p {
+        font-size: 0.92rem;
+    }
+
+    /* Rodapé Mobile */
+    .footer {
+        padding-top: 38px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding: 0 18px 28px;
+    }
+
+    .logo-footer img {
+        height: 68px;
+    }
+
+    .footer-links li a {
+        display: inline-block;
+        padding: 3px 0;
+    }
+
+    .footer-bottom-container {
+        flex-direction: column;
+        text-align: center;
+        gap: 10px;
+        font-size: 0.8rem;
+    }
+
+    /* Páginas Legais */
+    .legal-hero {
+        padding: 104px 18px 42px;
+    }
+
+    .legal-hero h1 {
+        font-size: 1.7rem;
+    }
+
+    .legal-hero p {
+        font-size: 0.95rem;
+    }
+
+    .legal-body-section {
+        padding: 36px 14px 64px;
+    }
+
+    .legal-card {
+        padding: 24px 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .navbar {
+        width: calc(100% - 16px);
+    }
+
+    .logo img {
+        height: 54px;
+    }
+
+    .machine-slide {
+        flex: 0 0 220px;
+        height: 220px;
+    }
+
+    .floating-part-stage {
+        height: 285px;
+    }
+}
+
 
 

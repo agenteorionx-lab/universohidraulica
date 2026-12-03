@@ -14,7 +14,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
-    <link rel="stylesheet" href="index.css?v=3.8">
+    <link rel="stylesheet" href="index.css?v=5.2">
 
     <!-- ========================================================================= -->
     <!-- FERRAMENTAS DE ANÁLISE E MÉTRICAS (Clarity & Google Analytics)            -->
@@ -55,7 +55,7 @@
     <header class="navbar" id="header">
         <div class="container nav-container">
             <a href="#" class="logo">
-                <img src="imagens/logo/Logo%20oficial.png" alt="Tornearia Fresadora Universo">
+                <img src="imagens/logo/tornearia_universo_logo.webp" alt="Tornearia Fresadora Universo">
             </a>
             <button class="menu-toggle" id="menuToggle" aria-label="Abrir Menu">
                 <i data-lucide="menu"></i>
@@ -85,7 +85,7 @@
                 </p>
                 <div class="hero-ctas">
                     <a href="https://wa.me/556933213929" target="_blank" class="btn btn-accent">
-                        <i data-lucide="message-square"></i> Solicitar Orçamento
+                        <svg class="wa-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.391c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.422 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.781-.672-3.125-1.344-5.156-4.516-5.313-4.719-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.719.547.266.641.906 2.203.984 2.359.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.813.859 2.125 1.016.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg> Solicitar Orçamento
                     </a>
                     <a href="#services" class="btn btn-secondary">
                         Conhecer Serviços
@@ -124,6 +124,13 @@
                 <h3 class="stat-number" data-target="4" data-prefix="" data-suffix="">4</h3>
                 <p class="stat-label">Estados Atendidos</p>
             </div>
+        </div>
+        <!-- Indicadores interativos (apenas mobile) -->
+        <div class="stats-mobile-dots" id="statsMobileDots" aria-hidden="true">
+            <span class="stats-mobile-dot active"></span>
+            <span class="stats-mobile-dot"></span>
+            <span class="stats-mobile-dot"></span>
+            <span class="stats-mobile-dot"></span>
         </div>
         <!-- Divisor ondulado inferior em SVG (Cor #222c84 invertida) -->
         <div class="wave-separator wave-bottom">
@@ -231,155 +238,66 @@
                 </a>
             </div>
             <div class="catalog-visual">
-                <div class="catalog-visual-wrapper">
-                    <img src="imagens/catalog/catalog_showcase.png" alt="Catálogo Tornearia Universo">
+                <div class="floating-part-stage" id="floatingPart3D" aria-label="Modelo 3D interativo de peça usinada da Tornearia Universo">
+                    <span class="floating-part-hint">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"></path><path d="M21 3v5h-5"></path></svg>
+                        Arraste para girar 360°
+                    </span>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- 6. Peças Usinadas sob Medida & Capacidades Técnicas (Fundo #f8fafc) -->
-    <section class="tech-components-section" id="componentes">
+    <!-- 6. Nosso Parque Fabril e Máquinas Industriais (Carrossel Contínuo) -->
+    <section class="machines-section" id="maquinas">
         <div class="container">
             <div class="section-header text-center">
-                <h2 class="section-title">Fabricação de Peças e <span>Componentes sob Medida</span></h2>
-                <p class="section-subtitle">Do aço bruto à peça final acabada: detalhamento técnico dos componentes que fabricamos e recuperamos com rigor centesimal, ligas nobres e processos certificados.</p>
+                <h2 class="section-title">Nosso Parque Fabril e <span>Máquinas Industriais</span></h2>
+                <p class="section-subtitle">
+                    Estrutura equipada com centros de usinagem CNC, tornos de grande porte, fresadoras, mandrilhadoras, prensas, calandras e solda especializada para atender demandas leves e pesadas.
+                </p>
             </div>
+        </div>
 
-            <!-- Carrossel de Componentes: 2 em 2 -->
-            <div class="tech-carousel-wrapper">
-                <button class="carousel-arrow prev" id="techCarouselPrev" aria-label="Anterior">
-                    <i data-lucide="chevron-left"></i>
-                </button>
-                
-                <div class="tech-carousel-track-container" id="techCarouselContainer">
-                    <div class="tech-carousel-track" id="techCarouselTrack">
-                        
-                        <!-- Card 1: Eixos, Flanges e Buchas -->
-                        <div class="tech-component-card">
-                            <div class="tech-card-header">
-                                <div class="tech-card-icon">
-                                    <i data-lucide="disc"></i>
-                                </div>
-                                <span class="tech-card-badge">Torno Convencional e CNC</span>
-                            </div>
-                            <div class="tech-card-body">
-                                <h3 class="tech-card-title">Eixos Longos, Flanges e Buchas</h3>
-                                <p class="tech-card-desc">
-                                    Usinagem pesada e de precisão de eixos de transmissão de grande comprimento, pontas de eixo e mangas de eixo com ajustes centesimais (h6/h7) para rolamentos e acoplamentos.
-                                </p>
-                                <div class="tech-specs-box">
-                                    <ul class="tech-specs-list">
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Barramentos de grande porte para eixos de até 4 metros</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Buchas especiais em bronze TM-23 e SAE 660 autolubrificantes</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Flanges industriais forjadas e usinadas em aço SAE 1045 e 4140</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Ajuste dimensional rigoroso para assentamento sem folgas</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 2: Roscas Especiais, ACME e Sem-Fim -->
-                        <div class="tech-component-card">
-                            <div class="tech-card-header">
-                                <div class="tech-card-icon">
-                                    <i data-lucide="layers"></i>
-                                </div>
-                                <span class="tech-card-badge">Passos Especiais e Fusos</span>
-                            </div>
-                            <div class="tech-card-body">
-                                <h3 class="tech-card-title">Roscas Especiais, ACME e Sem-Fim</h3>
-                                <p class="tech-card-desc">
-                                    Corte e abertura de roscas especiais com diferentes passos e perfis complexos para fusos industriais de elevação, prensas e transportadores helicoidais de carga.
-                                </p>
-                                <div class="tech-specs-box">
-                                    <ul class="tech-specs-list">
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Roscas quadradas e trapezoidais (ACME / Tr) com porcas sob medida</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Confecção de roscas sem-fim para silos, colheitadeiras e redutores</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Passos especiais métricos finos e polegadas (UNC, UNF, BSW)</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Controle metrológico de folga e passo com micrômetros de três pontas</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 3: Engrenagens, Estriados e Chavetas -->
-                        <div class="tech-component-card">
-                            <div class="tech-card-header">
-                                <div class="tech-card-icon">
-                                    <i data-lucide="settings"></i>
-                                </div>
-                                <span class="tech-card-badge">Fresagem e Módulos</span>
-                            </div>
-                            <div class="tech-card-body">
-                                <h3 class="tech-card-title">Engrenagens, Estriados e Chavetas</h3>
-                                <p class="tech-card-desc">
-                                    Divisão e fresagem precisa de engrenamentos mecânicos com caracóis e fresas módulo para transmissões industriais, caixas redutoras e implementos pesados.
-                                </p>
-                                <div class="tech-specs-box">
-                                    <ul class="tech-specs-list">
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Engrenagens de dentes retos e helicoidais de alto módulo</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Eixos estriados padronizados norma DIN 5480 e SAE para alta torção</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Rasgos de chaveta internos e externos sem folga mecânica</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Coroas em bronze fosforoso e pinhões de redutores temperados</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Card 4: Cilindros Hidráulicos e Soldas Especiais -->
-                        <div class="tech-component-card">
-                            <div class="tech-card-header">
-                                <div class="tech-card-icon">
-                                    <i data-lucide="shield-check"></i>
-                                </div>
-                                <span class="tech-card-badge">Hidráulica e Caldeiraria</span>
-                            </div>
-                            <div class="tech-card-body">
-                                <h3 class="tech-card-title">Cilindros Hidráulicos e Soldas</h3>
-                                <p class="tech-card-desc">
-                                    Recuperação completa de atuadores hidráulicos pesados e processos certificados de soldagem para peças sob severo estresse mecânico e térmico.
-                                </p>
-                                <div class="tech-specs-box">
-                                    <ul class="tech-specs-list">
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Retífica cilíndrica centesimal e banho de cromo duro em hastes</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Brunimento cruzado de camisas internas para rugosidade Ra &lt; 0.2µm</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Soldagem TIG/MIG em ferro fundido, aço inox e ligas de alumínio</li>
-                                        <li><i data-lucide="check" class="spec-check-icon"></i> Teste hidrostático de pressão e estanqueidade em bancada até 350 bar</li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <button class="carousel-arrow next" id="techCarouselNext" aria-label="Próximo">
-                    <i data-lucide="chevron-right"></i>
-                </button>
+        <!-- Carrossel Contínuo de Máquinas (33 fotos reais em WebP) -->
+        <div class="machines-marquee-wrapper" id="machinesMarquee">
+            <div class="machines-marquee-track" id="machinesTrack">
+                <!-- Preenchido dinamicamente em loop infinito via JS -->
             </div>
+        </div>
 
-            <!-- Indicadores (Dots) do Carrossel -->
-            <div class="tech-carousel-dots" id="techCarouselDots">
-                <span class="carousel-dot active" data-index="0"></span>
-                <span class="carousel-dot" data-index="1"></span>
-            </div>
-
-            <!-- Botão Central Único de Ação -->
-            <div class="tech-carousel-action text-center">
-                <a href="https://wa.me/556933213929?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20para%20pe%C3%A7as%20usinadas." target="_blank" class="btn btn-accent btn-tech-main">
-                    <i data-lucide="message-square"></i> Orçar Peça
+        <div class="container">
+            <div class="machines-cta-bar">
+                <a href="https://wa.me/556933213929?text=Ol%C3%A1!%20Vi%20a%20estrutura%20de%20m%C3%A1quinas%20no%20site%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento." target="_blank" rel="noopener noreferrer" class="btn btn-accent">
+                    <svg class="wa-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.391c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.422 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.781-.672-3.125-1.344-5.156-4.516-5.313-4.719-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.719.547.266.641.906 2.203.984 2.359.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.813.859 2.125 1.016.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg> Solicitar Orçamento
                 </a>
             </div>
         </div>
     </section>
+
+    <!-- Lightbox de Máquinas -->
+    <div class="machine-lightbox" id="machineLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Visualizar máquina">
+        <div class="machine-lightbox-inner">
+            <button type="button" class="machine-lb-btn machine-lb-close" id="machineLbClose" aria-label="Fechar">
+                <i data-lucide="x"></i>
+            </button>
+            <button type="button" class="machine-lb-btn machine-lb-prev" id="machineLbPrev" aria-label="Foto anterior">
+                <i data-lucide="chevron-left"></i>
+            </button>
+            <img id="machineLbImg" src="" alt="Máquina Tornearia Fresadora Universo">
+            <button type="button" class="machine-lb-btn machine-lb-next" id="machineLbNext" aria-label="Próxima foto">
+                <i data-lucide="chevron-right"></i>
+            </button>
+            <div class="machine-lb-counter" id="machineLbCounter">1 / 33</div>
+        </div>
+    </div>
 
     <!-- 6.1 Nova Seção: Frota Própria, Caminhão Munck & Logística Leva e Traz -->
     <section class="fleet-section" id="frota">
         <div class="container">
             <div class="fleet-header text-center">
                 <h2 class="fleet-title">
-                    Não Pode Trazer a Peça Até Nós? <span>Nós Buscamos e Entregamos para Você!</span>
+                    Coleta e Entrega com <span>Frota Própria e Munck</span>
                 </h2>
                 <p class="fleet-subtitle">
                     Dispomos de frota própria e caminhão equipado com guindauto Munck para coleta especializada, içamento de componentes pesados e devolução técnica direto na sua fazenda, canteiro ou indústria.
@@ -422,7 +340,7 @@
                                 <i data-lucide="repeat"></i>
                             </div>
                             <div class="fleet-feature-info">
-                                <h3>Logística "Leva e Traz" Especializada</h3>
+                                <h3>Coleta e Entrega Especializada</h3>
                                 <p>Sua equipe não precisa se preocupar com fretes de terceiros ou carretos inadequados. Nós retiramos a peça danificada no seu local e entregamos usinada, balanceada e pronta para montagem.</p>
                             </div>
                         </div>
@@ -431,7 +349,7 @@
                     <!-- Botão para entrar em contato no WhatsApp -->
                     <div class="fleet-action-wrapper">
                         <a href="https://wa.me/556933213929?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20atendimento%20de%20frota%20e%20munck." target="_blank" class="btn btn-accent fleet-whatsapp-btn">
-                            <i data-lucide="message-square"></i> Falar Conosco
+                            <svg class="wa-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.391c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.422 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.781-.672-3.125-1.344-5.156-4.516-5.313-4.719-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.719.547.266.641.906 2.203.984 2.359.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.813.859 2.125 1.016.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg> Falar Conosco
                         </a>
                     </div>
                 </div>
@@ -477,7 +395,7 @@
                     </div>
                     
                     <a href="https://wa.me/556933213929" target="_blank" class="btn btn-accent" style="margin-top: 20px;">
-                        Chamar WhatsApp <i data-lucide="message-square"></i>
+                        Chamar WhatsApp <svg class="wa-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.391c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.422 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.781-.672-3.125-1.344-5.156-4.516-5.313-4.719-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.719.547.266.641.906 2.203.984 2.359.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.813.859 2.125 1.016.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg>
                     </a>
                 </div>
                 
@@ -542,7 +460,7 @@
             </p>
             <div class="cta-btn-wrapper">
                 <a href="https://wa.me/556933213929?text=Ol%C3%A1!%20Gostaria%20de%20solicitar%20um%20or%C3%A7amento%20imediato%20para%20minha%20pe%C3%A7a." target="_blank" class="btn btn-accent btn-cta-simple">
-                    <i data-lucide="message-square"></i> Solicitar Orçamento
+                    <svg class="wa-icon" viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.141 5.266-1.391c1.469.797 3.109 1.219 4.766 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.828 14.125c-.25.703-1.422 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.781-.672-3.125-1.344-5.156-4.516-5.313-4.719-.156-.203-1.266-1.688-1.266-3.219s.797-2.281 1.078-2.594c.281-.313.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.719.547.266.641.906 2.203.984 2.359.078.156.125.344.031.547-.094.203-.156.328-.313.5-.156.172-.328.391-.469.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.359 2.438 1.516.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.422-.266.703-.156.281.109 1.813.859 2.125 1.016.313.156.516.234.594.359.078.125.078.734-.172 1.438z"/></svg> Solicitar Orçamento
                 </a>
             </div>
         </div>
@@ -645,7 +563,7 @@
         <div class="footer-container">
             <div class="footer-block main-block">
                 <a href="#" class="logo-footer">
-                    <img src="imagens/logo/Logo%20oficial.png" alt="Tornearia Fresadora Universo">
+                    <img src="imagens/logo/tornearia_universo_logo.webp" alt="Tornearia Fresadora Universo">
                 </a>
                 <p class="footer-about">Desde 1993 oferecendo soluções em metalmecânica, tornearia convencional/CNC, soldas especiais e recuperação técnica com máxima precisão e durabilidade.</p>
                 <div class="footer-socials">
@@ -722,32 +640,40 @@
         lucide.createIcons();
 
         // Menu Mobile
+        // Menu Mobile (compatível com Lucide SVG)
         const menuToggle = document.getElementById('menuToggle');
         const navMenu = document.getElementById('navMenu');
-        
-        menuToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            const icon = menuToggle.querySelector('i');
-            if (navMenu.classList.contains('active')) {
-                icon.setAttribute('data-lucide', 'x');
-            } else {
-                icon.setAttribute('data-lucide', 'menu');
-            }
+
+        function setMobileMenuState(open) {
+            navMenu.classList.toggle('active', open);
+            menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            menuToggle.innerHTML = `<i data-lucide="${open ? 'x' : 'menu'}"></i>`;
             lucide.createIcons();
-        });
+        }
 
-        // Fechar menu mobile ao clicar em um link
-        document.querySelectorAll('.nav-link').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-                menuToggle.querySelector('i').setAttribute('data-lucide', 'menu');
-                lucide.createIcons();
+        if (menuToggle && navMenu) {
+            menuToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                setMobileMenuState(!navMenu.classList.contains('active'));
             });
-        });
 
-        // Efeito de rolagem na Navbar (Mapear apenas sombra, mantendo o tamanho fixo)
+            // Fechar menu mobile ao clicar em um link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navMenu.classList.contains('active')) {
+                        setMobileMenuState(false);
+                    }
+                });
+            });
+        }
+
+        // Efeito de rolagem na Navbar (apenas no desktop; no mobile fica só o botão de menu)
         window.addEventListener('scroll', () => {
             const header = document.getElementById('header');
+            if (window.innerWidth <= 991) {
+                header.style.boxShadow = 'none';
+                return;
+            }
             if (window.scrollY > 50) {
                 header.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.15)';
             } else {
@@ -759,125 +685,150 @@
 
 
 
-        // Carrossel de Componentes Técnicos (Mostrar de 2 em 2)
-        function initTechCarousel() {
-            const track = document.getElementById('techCarouselTrack');
-            const container = document.getElementById('techCarouselContainer');
-            const prevBtn = document.getElementById('techCarouselPrev');
-            const nextBtn = document.getElementById('techCarouselNext');
-            const dotsContainer = document.getElementById('techCarouselDots');
-            
-            if (!track || !container || !prevBtn || !nextBtn || !dotsContainer) return;
+        // Carrossel Contínuo de Máquinas + Lightbox
+        function initMachinesCarousel() {
+            const track = document.getElementById('machinesTrack');
+            const lb = document.getElementById('machineLightbox');
+            const lbImg = document.getElementById('machineLbImg');
+            const lbCounter = document.getElementById('machineLbCounter');
+            const lbClose = document.getElementById('machineLbClose');
+            const lbPrev = document.getElementById('machineLbPrev');
+            const lbNext = document.getElementById('machineLbNext');
 
-            const cards = track.querySelectorAll('.tech-component-card');
-            const totalCards = cards.length;
-            let currentIndex = 0;
+            if (!track) return;
 
-            function getCardsPerView() {
-                return window.innerWidth < 768 ? 1 : 2;
-            }
-
-            function getMaxIndex() {
-                const perView = getCardsPerView();
-                return Math.max(0, Math.ceil(totalCards / perView) - 1);
-            }
-
-            function updateDots() {
-                const maxIndex = getMaxIndex();
-                dotsContainer.innerHTML = '';
-                for (let i = 0; i <= maxIndex; i++) {
-                    const dot = document.createElement('span');
-                    dot.className = `carousel-dot ${i === currentIndex ? 'active' : ''}`;
-                    dot.setAttribute('data-index', i);
-                    dot.setAttribute('aria-label', `Ir para slide ${i + 1}`);
-                    dot.addEventListener('click', () => {
-                        currentIndex = i;
-                        updateCarousel();
-                    });
-                    dotsContainer.appendChild(dot);
-                }
-            }
-
-            function updateCarousel() {
-                const maxIndex = getMaxIndex();
-                if (currentIndex > maxIndex) currentIndex = maxIndex;
-                if (currentIndex < 0) currentIndex = 0;
-
-                const perView = getCardsPerView();
-                const containerWidth = container.offsetWidth;
-                const gap = 28;
-                
-                const step = containerWidth + gap;
-                track.style.transform = `translateX(-${currentIndex * step}px)`;
-
-                const dots = dotsContainer.querySelectorAll('.carousel-dot');
-                dots.forEach((dot, idx) => {
-                    dot.classList.toggle('active', idx === currentIndex);
-                });
-
-                prevBtn.style.opacity = currentIndex === 0 ? '0.5' : '1';
-                nextBtn.style.opacity = currentIndex === maxIndex ? '0.5' : '1';
-            }
-
-            nextBtn.addEventListener('click', () => {
-                const maxIndex = getMaxIndex();
-                if (currentIndex < maxIndex) {
-                    currentIndex++;
-                } else {
-                    currentIndex = 0;
-                }
-                updateCarousel();
+            const total = 33;
+            const photos = Array.from({ length: total }, (_, i) => {
+                const n = String(i + 1).padStart(2, '0');
+                return `imagens/maquinas/maquina-${n}.webp`;
             });
 
-            prevBtn.addEventListener('click', () => {
-                const maxIndex = getMaxIndex();
-                if (currentIndex > 0) {
-                    currentIndex--;
-                } else {
-                    currentIndex = maxIndex;
-                }
-                updateCarousel();
+            // Duplica a sequência para loop infinito contínuo sem salto
+            const renderList = [...photos, ...photos];
+            track.innerHTML = renderList.map((src, idx) => {
+                const realIndex = idx % total;
+                return `
+                    <div class="machine-slide" data-machine-idx="${realIndex}" title="Clique para ampliar">
+                        <img src="${src}" alt="Equipamento industrial Tornearia Fresadora Universo ${realIndex + 1}" loading="lazy" decoding="async">
+                        <span class="machine-slide-zoom" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                        </span>
+                    </div>
+                `;
+            }).join('');
+
+            let currentIdx = -1;
+
+            function showPhoto(idx) {
+                currentIdx = (idx + total) % total;
+                lbImg.src = photos[currentIdx];
+                lbCounter.textContent = `${currentIdx + 1} / ${total}`;
+            }
+
+            function openLb(idx) {
+                showPhoto(idx);
+                lb.classList.add('open');
+                lb.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeLb() {
+                lb.classList.remove('open');
+                lb.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+                currentIdx = -1;
+            }
+
+            track.addEventListener('click', (e) => {
+                const slide = e.target.closest('.machine-slide');
+                if (!slide) return;
+                openLb(Number(slide.dataset.machineIdx));
             });
 
-            let startX = 0;
-            let currentX = 0;
-            let isTouching = false;
+            lbClose.addEventListener('click', closeLb);
+            lb.addEventListener('click', (e) => {
+                if (e.target === lb) closeLb();
+            });
+            lbPrev.addEventListener('click', () => showPhoto(currentIdx - 1));
+            lbNext.addEventListener('click', () => showPhoto(currentIdx + 1));
 
-            container.addEventListener('touchstart', (e) => {
-                startX = e.touches[0].clientX;
-                isTouching = true;
+            // Suporte a swipe no dedo para celular no Lightbox de Máquinas
+            let mTouchX = 0;
+            let mTouchY = 0;
+            lb.addEventListener('touchstart', (e) => {
+                mTouchX = e.touches[0].clientX;
+                mTouchY = e.touches[0].clientY;
+            }, { passive: true });
+            lb.addEventListener('touchend', (e) => {
+                if (currentIdx === -1) return;
+                const dx = e.changedTouches[0].clientX - mTouchX;
+                const dy = e.changedTouches[0].clientY - mTouchY;
+                if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+                    showPhoto(dx < 0 ? currentIdx + 1 : currentIdx - 1);
+                }
             }, { passive: true });
 
-            container.addEventListener('touchmove', (e) => {
-                if (!isTouching) return;
-                currentX = e.touches[0].clientX;
-            }, { passive: true });
-
-            container.addEventListener('touchend', () => {
-                if (!isTouching) return;
-                isTouching = false;
-                const diff = startX - currentX;
-                if (Math.abs(diff) > 40) {
-                    const maxIndex = getMaxIndex();
-                    if (diff > 0) {
-                        currentIndex = currentIndex < maxIndex ? currentIndex + 1 : 0;
-                    } else {
-                        currentIndex = currentIndex > 0 ? currentIndex - 1 : maxIndex;
+            // Fechar menu mobile ao clicar fora da navbar
+            document.addEventListener('click', (e) => {
+                const header = document.getElementById('header');
+                const menu = document.getElementById('navMenu');
+                const toggle = document.getElementById('menuToggle');
+                if (menu && menu.classList.contains('active') && header && !header.contains(e.target)) {
+                    menu.classList.remove('active');
+                    if (toggle) {
+                        toggle.innerHTML = '<i data-lucide="menu"></i>';
+                        lucide.createIcons();
                     }
-                    updateCarousel();
                 }
             });
 
-            window.addEventListener('resize', () => {
-                updateDots();
-                updateCarousel();
+            document.addEventListener('keydown', (e) => {
+                if (currentIdx === -1) return;
+                if (e.key === 'Escape') closeLb();
+                if (e.key === 'ArrowLeft') showPhoto(currentIdx - 1);
+                if (e.key === 'ArrowRight') showPhoto(currentIdx + 1);
             });
-
-            updateDots();
-            updateCarousel();
         }
 
-        initTechCarousel();
+        initMachinesCarousel();
+
+        // Carrossel compacto e interativo de Estatísticas no Mobile
+        (function initMobileStatsCarousel() {
+            const scroller = document.querySelector('#stats .stats-container');
+            const dots = document.querySelectorAll('#statsMobileDots .stats-mobile-dot');
+            if (!scroller || !dots.length) return;
+
+            let userInteracted = false;
+            let stepIdx = 0;
+
+            function syncDots() {
+                const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+                if (maxScroll <= 0) return;
+                const ratio = scroller.scrollLeft / maxScroll;
+                const active = Math.min(dots.length - 1, Math.round(ratio * (dots.length - 1)));
+                dots.forEach((d, i) => d.classList.toggle('active', i === active));
+            }
+
+            scroller.addEventListener('scroll', syncDots, { passive: true });
+            scroller.addEventListener('touchstart', () => { userInteracted = true; }, { passive: true });
+            scroller.addEventListener('pointerdown', () => { userInteracted = true; }, { passive: true });
+
+            dots.forEach((dot, i) => {
+                dot.addEventListener('click', () => {
+                    userInteracted = true;
+                    const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+                    scroller.scrollTo({ left: (maxScroll * i) / (dots.length - 1), behavior: 'smooth' });
+                });
+            });
+
+            setInterval(() => {
+                if (window.innerWidth > 767 || userInteracted) return;
+                const maxScroll = scroller.scrollWidth - scroller.clientWidth;
+                if (maxScroll <= 0) return;
+                stepIdx = (stepIdx + 1) % dots.length;
+                scroller.scrollTo({ left: (maxScroll * stepIdx) / (dots.length - 1), behavior: 'smooth' });
+            }, 3400);
+        })();
 
         // Animação Contagem dos Números das Estatísticas (Count-up suave)
         function initStatsCounter() {
@@ -1084,5 +1035,8 @@
             }, 5200);
         }
     </script>
+    <!-- Three.js (UMD compatível com file:// e HTTPS) + Peça 3D Flutuante -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+    <script src="peca-3d.js?v=1.1" defer></script>
 </body>
 </html>
