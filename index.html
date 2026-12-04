@@ -15,7 +15,7 @@
     <script src="https://unpkg.com/lucide@latest"></script>
     
     <link rel="preload" as="image" href="imagens/hero/hero_bg.webp" fetchpriority="high">
-    <link rel="stylesheet" href="index.css?v=5.3">
+    <link rel="stylesheet" href="index.css?v=5.5">
 
     <!-- ========================================================================= -->
     <!-- FERRAMENTAS DE ANÁLISE E MÉTRICAS (Clarity & Google Analytics)            -->
@@ -710,7 +710,6 @@
             });
 
             let renderedMode = null;
-            let loadedImages = false;
 
             function buildSlides(mode) {
                 renderedMode = mode;
@@ -719,10 +718,9 @@
                 const list = mode === 'mobile' ? thumbPhotos : [...thumbPhotos, ...thumbPhotos];
                 track.innerHTML = list.map((src, idx) => {
                     const realIndex = idx % total;
-                    const eagerAttr = loadedImages ? `src="${src}"` : `data-src="${src}"`;
                     return `
                         <div class="machine-slide" data-machine-idx="${realIndex}" title="Clique para ampliar">
-                            <img ${eagerAttr} alt="Equipamento industrial Tornearia Fresadora Universo ${realIndex + 1}" decoding="async">
+                            <img src="${src}" alt="Equipamento industrial Tornearia Fresadora Universo ${realIndex + 1}" decoding="async">
                             <span class="machine-slide-zoom" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
                             </span>
@@ -731,57 +729,19 @@
                 }).join('');
             }
 
-            function hydrateMachineImages() {
-                if (loadedImages) return;
-                loadedImages = true;
-                const imgs = track.querySelectorAll('img[data-src]');
-                imgs.forEach((img, i) => {
-                    if (i < 6) img.setAttribute('fetchpriority', 'high');
-                    img.src = img.dataset.src;
-                    img.removeAttribute('data-src');
-                });
-            }
-
             const getMode = () => (window.innerWidth <= 767 ? 'mobile' : 'desktop');
             buildSlides(getMode());
-
-            // Carrega todas as miniaturas leves assim que a seção chega a 700px da tela (sem loading="lazy" travado)
-            if ('IntersectionObserver' in window) {
-                const loadObs = new IntersectionObserver((entries) => {
-                    if (entries[0].isIntersecting) {
-                        hydrateMachineImages();
-                        loadObs.disconnect();
-                    }
-                }, { rootMargin: '700px 0px' });
-                loadObs.observe(wrapper);
-            } else {
-                hydrateMachineImages();
-            }
 
             window.addEventListener('resize', () => {
                 const nextMode = getMode();
                 if (nextMode !== renderedMode) {
                     buildSlides(nextMode);
-                    if (loadedImages) {
-                        loadedImages = false;
-                        hydrateMachineImages();
-                    }
                 }
             });
 
             // Auto-scroll suave nativo no mobile (pausa ao tocar/arrastar com o dedo e retoma depois)
             let userTouchingMobile = false;
             let resumeTimer = null;
-            let isInView = false;
-
-            if ('IntersectionObserver' in window) {
-                const visObs = new IntersectionObserver((entries) => {
-                    isInView = entries[0].isIntersecting;
-                }, { threshold: 0.05 });
-                visObs.observe(wrapper);
-            } else {
-                isInView = true;
-            }
 
             function pauseMobileAutoScroll() {
                 userTouchingMobile = true;
@@ -797,7 +757,9 @@
                 requestAnimationFrame(tickMobileAutoScroll);
                 const dt = Math.min((ts - lastTs) / 1000, 0.05);
                 lastTs = ts;
-                if (renderedMode !== 'mobile' || !isInView || userTouchingMobile) return;
+                if (renderedMode !== 'mobile' || userTouchingMobile) return;
+                const rect = wrapper.getBoundingClientRect();
+                if (rect.bottom < -80 || rect.top > window.innerHeight + 80) return;
                 const maxScroll = wrapper.scrollWidth - wrapper.clientWidth;
                 if (maxScroll <= 0) return;
                 wrapper.scrollLeft += 34 * dt; // velocidade suave e confortável
@@ -1128,6 +1090,6 @@
     </script>
     <!-- Three.js (UMD compatível com file:// e HTTPS) + Peça 3D Flutuante -->
     <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
-    <script src="peca-3d.js?v=2.0" defer></script>
+    <script src="peca-3d.js?v=3.1" defer></script>
 </body>
 </html>

@@ -1,10 +1,10 @@
 /**
- * PEÇA 3D FLUTUANTE — TORNEARIA FRESADORA UNIVERSO (v2.0 — Otimizada Mobile & Desktop)
- * WebGL leve e universal (WebGL1/WebGL2, iOS Safari & Android Chrome):
- * - CubeTexture procedural RGB8 (sem dependência de extensões HDR/HalfFloat)
- * - Geometria adaptativa (LOD) conforme dispositivo
- * - Inicialização sob demanda por proximidade (IntersectionObserver)
- * - Fallback automático de CDN e fallback visual caso WebGL esteja indisponível
+ * PEÇA 3D FLUTUANTE — TORNEARIA FRESADORA UNIVERSO (v3.0 — Estável Desktop & Mobile)
+ * - Sem dependência de IntersectionObserver (nunca trava invisível)
+ * - Iluminação de estúdio 5-pontos que garante metal brilhante em qualquer GPU (WebGL1/WebGL2)
+ * - PMREMGenerator opcional protegido por try/catch para reflexos extras
+ * - Geometria adaptativa (LOD) leve no celular
+ * - Fallback automático de CDN e imagem caso WebGL não esteja disponível
  */
 (function () {
     const FALLBACK_IMG = 'catalogo/projetos_personalizados/projeto-3d-01.webp';
@@ -25,7 +25,6 @@
             callback();
             return;
         }
-        // Aguarda brevemente caso o script defer do CDN principal ainda esteja terminando
         let waited = 0;
         const timer = setInterval(() => {
             waited += 150;
@@ -34,7 +33,6 @@
                 callback();
             } else if (waited >= 1800) {
                 clearInterval(timer);
-                // Tenta CDN reserva
                 const s = document.createElement('script');
                 s.src = BACKUP_CDN;
                 s.async = true;
@@ -43,87 +41,6 @@
                 document.head.appendChild(s);
             }
         }, 150);
-    }
-
-    // Cria um CubeTexture procedural leve (128x128 RGB8) — funciona em 100% dos celulares
-    function createStudioCubeEnvMap(THREE) {
-        function makeFace(drawFn) {
-            const c = document.createElement('canvas');
-            c.width = 128;
-            c.height = 128;
-            const ctx = c.getContext('2d');
-            drawFn(ctx, 128);
-            return c;
-        }
-
-        // +X (direita: recorte azul-prata)
-        const px = makeFace((ctx, s) => {
-            const g = ctx.createLinearGradient(0, 0, 0, s);
-            g.addColorStop(0, '#c8dbff');
-            g.addColorStop(0.45, '#5a78cc');
-            g.addColorStop(1, '#10193d');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, s, s);
-            ctx.fillStyle = 'rgba(255,255,255,0.65)';
-            ctx.fillRect(24, 18, 80, 26);
-        });
-
-        // -X (esquerda: softbox branco forte)
-        const nx = makeFace((ctx, s) => {
-            const g = ctx.createLinearGradient(0, 0, 0, s);
-            g.addColorStop(0, '#ffffff');
-            g.addColorStop(0.55, '#9bb4e8');
-            g.addColorStop(1, '#141e4a');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, s, s);
-            ctx.fillStyle = '#ffffff';
-            ctx.fillRect(14, 12, 100, 42);
-        });
-
-        // +Y (teto: luz principal estúdio)
-        const py = makeFace((ctx, s) => {
-            ctx.fillStyle = '#243578';
-            ctx.fillRect(0, 0, s, s);
-            const rg = ctx.createRadialGradient(54, 54, 6, 64, 64, 60);
-            rg.addColorStop(0, '#ffffff');
-            rg.addColorStop(0.55, '#dbeafe');
-            rg.addColorStop(1, '#263880');
-            ctx.fillStyle = rg;
-            ctx.fillRect(0, 0, s, s);
-        });
-
-        // -Y (chão: preenchimento azul profundo)
-        const ny = makeFace((ctx, s) => {
-            ctx.fillStyle = '#182454';
-            ctx.fillRect(0, 0, s, s);
-        });
-
-        // +Z (frente: faixa clara + reflexo suave)
-        const pz = makeFace((ctx, s) => {
-            const g = ctx.createLinearGradient(0, 0, 0, s);
-            g.addColorStop(0, '#eef4ff');
-            g.addColorStop(0.4, '#4c65b8');
-            g.addColorStop(1, '#0f1738');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, s, s);
-            ctx.fillStyle = 'rgba(255,255,255,0.8)';
-            ctx.fillRect(20, 24, 88, 22);
-        });
-
-        // -Z (traseira: rim light dourado sutil da marca)
-        const nz = makeFace((ctx, s) => {
-            const g = ctx.createLinearGradient(0, 0, 0, s);
-            g.addColorStop(0, '#ffe48a');
-            g.addColorStop(0.4, '#364d9e');
-            g.addColorStop(1, '#0d1433');
-            ctx.fillStyle = g;
-            ctx.fillRect(0, 0, s, s);
-        });
-
-        const cube = new THREE.CubeTexture([px, nx, py, ny, pz, nz]);
-        cube.encoding = THREE.sRGBEncoding;
-        cube.needsUpdate = true;
-        return cube;
     }
 
     function createMachinedTexture(THREE) {
@@ -153,7 +70,6 @@
         const THREE = window.THREE;
         const isMobile = window.innerWidth <= 768;
 
-        // Nível de detalhe adaptativo (mobile 3x mais leve, mesma silhueta limpa)
         const CURVE_SEGS = isMobile ? 36 : 64;
         const BEVEL_SEGS = isMobile ? 2 : 3;
         const LATHE_SEGS = isMobile ? 48 : 72;
@@ -163,7 +79,7 @@
         let renderer;
         try {
             renderer = new THREE.WebGLRenderer({
-                antialias: !isMobile || (window.devicePixelRatio || 1) < 2,
+                antialias: true,
                 alpha: true,
                 powerPreference: isMobile ? 'default' : 'high-performance'
             });
@@ -176,8 +92,8 @@
 
         function getDims() {
             const rect = container.getBoundingClientRect();
-            const w = Math.max(Math.round(rect.width) || container.clientWidth || (window.innerWidth - 36), 240);
-            const h = Math.max(Math.round(rect.height) || container.clientHeight || (isMobile ? 300 : 480), 240);
+            const w = Math.max(Math.round(rect.width) || container.clientWidth || (window.innerWidth - 36), 260);
+            const h = Math.max(Math.round(rect.height) || container.clientHeight || (isMobile ? 300 : 480), 260);
             return { w, h };
         }
 
@@ -195,10 +111,10 @@
         camera.lookAt(0, 0, 0);
 
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
-        renderer.setSize(initW, initH, false);
+        renderer.setSize(initW, initH);
         renderer.outputEncoding = THREE.sRGBEncoding;
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.toneMappingExposure = 1.16;
+        renderer.toneMappingExposure = 1.22;
         renderer.setClearColor(0x000000, 0);
 
         renderer.domElement.addEventListener('webglcontextlost', (e) => {
@@ -207,42 +123,76 @@
 
         container.insertBefore(renderer.domElement, container.firstChild);
 
-        // Iluminação universal + CubeTexture leve RGB8
-        const studioEnvMap = createStudioCubeEnvMap(THREE);
-        scene.environment = studioEnvMap;
+        // Ambiente de Estúdio PMREM opcional (com proteção try/catch — nunca quebra se GPU não suportar)
+        let hasEnvMap = false;
+        try {
+            if (renderer.capabilities && renderer.capabilities.isWebGL2) {
+                const pmrem = new THREE.PMREMGenerator(renderer);
+                pmrem.compileEquirectangularShader();
 
-        const keyLight = new THREE.DirectionalLight(0xffffff, 1.45);
+                const envScene = new THREE.Scene();
+                envScene.background = new THREE.Color(0x111a42);
+
+                const addPanel = (color, w, h, x, y, z, rx, ry, rz) => {
+                    const m = new THREE.Mesh(
+                        new THREE.PlaneGeometry(w, h),
+                        new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })
+                    );
+                    m.position.set(x, y, z);
+                    m.rotation.set(rx, ry, rz);
+                    envScene.add(m);
+                };
+
+                addPanel(0xffffff, 12, 6, -6, 8, 6, Math.PI / 3, -Math.PI / 5, 0);
+                addPanel(0xa8c5ff, 5, 12, 9, 1, 3, 0, -Math.PI / 2.2, 0);
+                addPanel(0xffe184, 10, 3.5, 2, 7, -8, Math.PI / 4, Math.PI, 0);
+                addPanel(0x2d4185, 16, 16, 0, -9, 0, -Math.PI / 2, 0, 0);
+                addPanel(0xdbe8ff, 8, 3, 0, 2, 10, 0, Math.PI, 0);
+
+                const envRT = pmrem.fromScene(envScene, 0.04);
+                scene.environment = envRT.texture;
+                pmrem.dispose();
+                hasEnvMap = true;
+            }
+        } catch (e) {
+            hasEnvMap = false;
+        }
+
+        // Iluminação de Estúdio 5-Pontos (garante visual metálico nítido mesmo sem PMREM em celulares antigos)
+        const keyLight = new THREE.DirectionalLight(0xffffff, hasEnvMap ? 1.4 : 2.1);
         keyLight.position.set(5, 7, 6);
         scene.add(keyLight);
 
-        const rimLight = new THREE.DirectionalLight(0x8bb0ff, 1.15);
-        rimLight.position.set(-6, 3, -5);
+        const fillLight = new THREE.DirectionalLight(0xc7dcff, hasEnvMap ? 0.7 : 1.35);
+        fillLight.position.set(-5, 2, 6);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.DirectionalLight(0x8bb0ff, hasEnvMap ? 1.15 : 1.7);
+        rimLight.position.set(-6, 4, -5);
         scene.add(rimLight);
 
-        const accentLight = new THREE.PointLight(0xffd24d, 0.85, 20);
+        const accentLight = new THREE.PointLight(0xffd24d, hasEnvMap ? 0.85 : 1.35, 22);
         accentLight.position.set(4.5, -3.5, 3.5);
         scene.add(accentLight);
 
-        const hemiLight = new THREE.HemisphereLight(0xe0ecff, 0x182356, 0.7);
+        const hemiLight = new THREE.HemisphereLight(0xe6f0ff, 0x1d2b68, hasEnvMap ? 0.65 : 1.15);
         scene.add(hemiLight);
 
         const machinedTex = createMachinedTexture(THREE);
 
         const steelMaterial = new THREE.MeshStandardMaterial({
-            color: 0xd0daea,
-            metalness: 0.86,
-            roughness: 0.27,
+            color: 0xbcc8db,
+            metalness: hasEnvMap ? 0.90 : 0.72,
+            roughness: hasEnvMap ? 0.24 : 0.30,
             roughnessMap: machinedTex,
-            envMap: studioEnvMap,
             envMapIntensity: 1.45
         });
 
         const steelInnerMaterial = new THREE.MeshStandardMaterial({
-            color: 0xaab8cf,
-            metalness: 0.84,
-            roughness: 0.35,
+            color: 0x8f9fb8,
+            metalness: hasEnvMap ? 0.88 : 0.68,
+            roughness: hasEnvMap ? 0.34 : 0.38,
             roughnessMap: machinedTex,
-            envMap: studioEnvMap,
             envMapIntensity: 1.2
         });
 
@@ -424,9 +374,10 @@
         rFillet.position.z = +HALF_GAP;
         partGroup.add(rFillet);
 
-        partGroup.scale.setScalar(1.06);
+        partGroup.scale.setScalar(0.98);
         const pivot = new THREE.Group();
         pivot.add(partGroup);
+        pivot.position.y = 0.14;
         pivot.rotation.set(0.28, -0.65, 0.12);
         scene.add(pivot);
 
@@ -550,32 +501,25 @@
             camera.aspect = w / h;
             camera.position.z = getIdealCameraZ(w, h);
             camera.updateProjectionMatrix();
-            renderer.setSize(w, h, false);
+            renderer.setSize(w, h);
         }
 
         window.addEventListener('resize', handleResize);
-        if ('ResizeObserver' in window) {
-            new ResizeObserver(handleResize).observe(container);
-        }
 
-        // Renderiza só quando visível na tela
-        let isVisible = true;
+        // Checagem simples de visibilidade (imune a bugs de IntersectionObserver)
         const clockStart = performance.now();
-
-        if ('IntersectionObserver' in window) {
-            const visObs = new IntersectionObserver((entries) => {
-                isVisible = entries[0].isIntersecting;
-            }, { threshold: 0.02 });
-            visObs.observe(container);
-        }
 
         function animate(now) {
             requestAnimationFrame(animate);
-            if (!isVisible) return;
+
+            const rect = container.getBoundingClientRect();
+            if (rect.bottom < -160 || rect.top > window.innerHeight + 160) {
+                return;
+            }
 
             const t = (now - clockStart) * 0.001;
-            const floatY = Math.sin(t * 1.45) * 0.14;
-            pivot.position.y = floatY;
+            const floatY = Math.sin(t * 1.45) * 0.13;
+            pivot.position.y = 0.14 + floatY;
 
             const shadowScale = 1 - floatY * 0.45;
             shadowPlane.scale.set(shadowScale, shadowScale, 1);
@@ -599,7 +543,7 @@
             renderer.render(scene, camera);
         }
 
-        // Render imediato do primeiro frame + inicia loop
+        // Render imediato + inicia loop
         renderer.render(scene, camera);
         requestAnimationFrame(animate);
     }
@@ -608,31 +552,16 @@
         const container = document.getElementById('floatingPart3D');
         if (!container) return;
 
-        function start() {
-            ensureThree(
-                () => {
-                    try {
-                        mountScene(container);
-                    } catch (e) {
-                        renderFallbackImage(container);
-                    }
-                },
-                () => renderFallbackImage(container)
-            );
-        }
-
-        // Carrega quando o usuário chega a 600px da seção (não atrasa o Hero!)
-        if ('IntersectionObserver' in window) {
-            const bootObs = new IntersectionObserver((entries) => {
-                if (entries[0].isIntersecting) {
-                    bootObs.disconnect();
-                    start();
+        ensureThree(
+            () => {
+                try {
+                    mountScene(container);
+                } catch (e) {
+                    renderFallbackImage(container);
                 }
-            }, { rootMargin: '600px 0px' });
-            bootObs.observe(container);
-        } else {
-            start();
-        }
+            },
+            () => renderFallbackImage(container)
+        );
     }
 
     if (document.readyState === 'loading') {
